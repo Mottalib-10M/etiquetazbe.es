@@ -65,19 +65,19 @@ export default function IvtmTool({ lang = 'es', methodHref, preset = {}, municip
       <div className="esb h-1.5" aria-hidden="true" />
       <div className={rejilla}>
         <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             {preset.municipio ? <SelectField id="i-t" label={tx(lang, 'Motor', 'Engine')} value={tec} onChange={(x) => setTec(x as Tec)} options={[{ value: 'combustion', label: tx(lang, 'Gasolina o diésel', 'Petrol or diesel') }, { value: 'hibrido', label: tx(lang, 'Híbrido de gasolina (HEV o PHEV)', 'Petrol hybrid (HEV or PHEV)') }, { value: 'hibrido_diesel', label: tx(lang, 'Híbrido diésel', 'Diesel hybrid') }, { value: 'electrico', label: tx(lang, 'Eléctrico', 'Electric') }, { value: 'gas', label: tx(lang, 'GLP o gas natural', 'LPG or natural gas') }]} />
               : <SelectField id="i-mu" label={tx(lang, 'Municipio del permiso de circulación', 'Town on the registration document')} value={mu} onChange={setMu} options={muOpt} />}
             <SelectField id="i-mo" label={tx(lang, 'Potencia fiscal', 'Fiscal horsepower')} value={modo} onChange={(x) => setModo(x as Modo)} options={[{ value: 'cvf', label: tx(lang, 'La sé (casilla P.2.1)', 'I know it (box P.2.1)') }, { value: 'cc', label: tx(lang, 'Calcular por cilindrada', 'Work out from engine size') }, { value: 'kw', label: tx(lang, 'Eléctrico: por kW', 'Electric: from kW') }]} />
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             {modo === 'cvf' && <NumberField id="i-cv" label={tx(lang, 'Caballos fiscales', 'Fiscal horsepower')} value={cvfIn} onChange={setCvfIn} max={99} decimals={2} lang={lang} help={tx(lang, 'No son los CV de potencia del motor', 'Not the engine’s brake horsepower')} />}
             {modo === 'cc' && <NumberField id="i-cc" label={tx(lang, 'Cilindrada', 'Engine size')} value={cc} onChange={setCc} unit="cc" max={10000} lang={lang} />}
             {modo === 'cc' && <NumberField id="i-ci" label={tx(lang, 'Cilindros', 'Cylinders')} value={cil} onChange={setCil} max={16} lang={lang} />}
             {modo === 'kw' && <NumberField id="i-kw" label={tx(lang, 'Potencia efectiva', 'Effective power')} value={kw} onChange={setKw} unit="kW" max={1500} lang={lang} />}
             {modo !== 'cc' && <SelectField id="i-et" label={tx(lang, 'Etiqueta DGT', 'DGT label')} value={et} onChange={(x) => setEt(x as Etiqueta)} options={etOpt} />}
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             {modo === 'cc' && <SelectField id="i-et" label={tx(lang, 'Etiqueta DGT', 'DGT label')} value={et} onChange={(x) => setEt(x as Etiqueta)} options={etOpt} />}
             {!preset.municipio && <SelectField id="i-t" label={tx(lang, 'Motor', 'Engine')} value={tec} onChange={(x) => setTec(x as Tec)} options={[{ value: 'combustion', label: tx(lang, 'Gasolina o diésel', 'Petrol or diesel') }, { value: 'hibrido', label: tx(lang, 'Híbrido de gasolina (HEV o PHEV)', 'Petrol hybrid (HEV or PHEV)') }, { value: 'hibrido_diesel', label: tx(lang, 'Híbrido diésel', 'Diesel hybrid') }, { value: 'electrico', label: tx(lang, 'Eléctrico', 'Electric') }, { value: 'gas', label: tx(lang, 'GLP o gas natural', 'LPG or natural gas') }]} />}
             <NumberField id="i-a" label={tx(lang, 'Año de matriculación', 'Year registered')} value={anio} onChange={setAnio} min={1950} max={2026} grouping={false} lang={lang} help={tx(lang, 'Para bonificaciones con plazo', 'For time-limited relief')} />

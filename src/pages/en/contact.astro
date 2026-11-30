@@ -7,8 +7,8 @@ const lang = 'en';
 const description = 'Write to us if a low-emission-zone byelaw has changed, if a fine or road-tax bill does not match the tool, if your city is missing or if you want to embed it.';
 ---
 <PageLayout title={`Contact ${SITE_NAMES[lang]}: report a byelaw change or an error`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Contact</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We usually reply within a week.</p>
     <h2>A byelaw has changed or an exception is missing</h2>
     <p>Send us the link to the official gazette or council page. We re-read the source, correct the data and its check date, and add the case to our tests.</p>

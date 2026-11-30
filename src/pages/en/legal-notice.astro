@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title="Legal notice: publisher of the ZBE tool and hosting provider" description="Legal notice under section 10 of Spain’s LSSI: who publishes the DGT label, low-emission-zone and road-tax calculators, liability, and who hosts the website." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Legal notice</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Legal notice</h1>
     <p>Provider details under section 10 of Spain’s Information Society Services Act (Law 34/2002, LSSI) for {SITE_URL}.</p>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />

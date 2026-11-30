@@ -43,11 +43,11 @@ const miniHref = ROUTES.some((r) => r.id === cible) ? route(cible, lang) : undef
 const preset = { ...(page.toolPreset ?? {}), ...(page.ciudad ? { ciudad: page.ciudad } : {}), ...(page.municipio ? { municipio: page.municipio } : {}) } as Record<string, never>;
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} dateEnHaut={!page.tool && !page.mini}>
+  <header slot="bandeau">
+    <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
+    <p class="mt-2 text-lg text-navy-700">{x.intro}</p>
+  </header>
   <article>
-    <header class="mb-5">
-      <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
-      <p class="mt-2 text-lg text-navy-700">{x.intro}</p>
-    </header>
     {page.tool ? (
       <>
         <div data-outil><ToolSwitch tool={page.tool} lang={lang} methodHref={methodHref} preset={preset} /></div>

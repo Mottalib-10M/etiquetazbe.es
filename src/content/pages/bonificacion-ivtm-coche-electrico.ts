@@ -3,7 +3,7 @@ import { MUNICIPIOS, cuotaTurismo } from '../../lib/engine/ivtm';
 const filas = (l: 'es' | 'en', h: { eur: (n: number) => string; pct: (x: number) => string; a: (id: string, t: string) => string }) => MUNICIPIOS.filter((m) => !m.bonificaciones_pendientes).map((m) => {
   const e = cuotaTurismo({ municipio: m.slug, cvf: 11.5, etiqueta: '0', tecnologia: 'electrico', antiguedadAnos: 0 });
   const b = e.bonificacion;
-  return [h.a(`impuesto-circulacion-${m.slug}`, m.nombre), h.eur(e.base), b ? h.pct(b.pct) : '—', b ? (b.anos ? (l === 'es' ? `${b.anos} años` : `${b.anos} years`) : (l === 'es' ? 'sin límite' : 'no limit')) : '—', h.eur(e.cuota)];
+  return [h.a(`impuesto-circulacion-${m.slug}`, m.nombre), h.eur(e.base), b ? h.pct(b.pct) : '—', b ? (b.anos ? (l === 'es' ? `${b.anos} ${b.anos === 1 ? 'año' : 'años'}` : `${b.anos} ${b.anos === 1 ? 'year' : 'years'}`) : (l === 'es' ? 'sin límite' : 'no limit')) : '—', h.eur(e.cuota)];
 });
 export default definePage({
   id: 'bonificacion-ivtm-coche-electrico', group: 'guia', order: 6, mini: 'bonifIvtm',

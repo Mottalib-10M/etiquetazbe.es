@@ -36,7 +36,7 @@ const { ciudadHrefs, etiquetaHrefs } = enlaces(lang);
 const has = (id: string) => ROUTES.some((r) => r.id === id);
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
-  <header class="mb-4">
+  <header slot="bandeau">
     <p class="text-sm font-semibold uppercase tracking-wide text-accent-700">{es ? `Criterios de la DGT · ${CIUDADES.length} ordenanzas de ZBE · ${MUNICIPIOS.length} ordenanzas fiscales 2026` : `DGT criteria · ${CIUDADES.length} ZBE byelaws · ${MUNICIPIOS.length} road-tax byelaws for 2026`}</p>
     <h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-[2.5rem] md:leading-tight">{x.h1}</h1>
     <p class="mt-2 text-lg text-navy-700">{x.intro}</p>

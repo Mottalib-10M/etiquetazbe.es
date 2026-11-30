@@ -42,6 +42,8 @@ export default function EtiquetaTool({ lang = 'es', methodHref, preset = {}, ciu
     const prox = vs.map((v) => v.proximo).filter(Boolean).sort((a, b) => a!.fecha.localeCompare(b!.fecha))[0];
     return { c, peor, prox, n: vs.length };
   });
+  const porCol = Math.ceil(filas.length / 3);
+  const columnas = [0, 1, 2].map((i) => filas.slice(i * porCol, (i + 1) * porCol));
   const libres = filas.filter((x) => x.peor.acceso === 'permitido').length;
   const steps = [
     et.base === 'tecnologia' ? tx(lang, `Tecnología ${ENERGIA.es[en].toLowerCase()}: ${nombre.toLowerCase()}.`, `${ENERGIA.en[en]} technology: ${nombre}.`)
@@ -55,7 +57,7 @@ export default function EtiquetaTool({ lang = 'es', methodHref, preset = {}, ciu
       <div className="esb h-1.5" aria-hidden="true" />
       <div className={rejilla}>
         <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <SelectField id="e-v" label={tx(lang, 'Vehículo', 'Vehicle')} value={cat} onChange={(x) => setCat(x as Categoria)} options={CATS.map((k) => ({ value: k, label: CATEGORIA[lang][k] }))} />
             <SelectField id="e-m" label={tx(lang, 'Motor', 'Engine')} value={en} onChange={(x) => setEn(x as Energia)} options={ENERGIAS.map((k) => ({ value: k, label: ENERGIA[lang][k] }))} />
           </div>
@@ -63,7 +65,7 @@ export default function EtiquetaTool({ lang = 'es', methodHref, preset = {}, ciu
             <NumberField id="e-a" label={tx(lang, 'Año de 1.ª matriculación', 'Year first registered')} value={anio} onChange={setAnio} min={1950} max={2026} grouping={false} lang={lang} />
             <SelectField id="e-mm" label={tx(lang, 'Mes', 'Month')} value={mes} onChange={setMes} options={MESES[lang].map((x, i) => ({ value: String(i + 1), label: x }))} />
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <SelectField id="e-e" label={tx(lang, 'Norma Euro (V.9)', 'Euro standard (V.9)')} value={euro} onChange={setEuro} options={[{ value: '0', label: tx(lang, 'No la sé: usar la fecha', 'Not sure: use the date') }, ...[1, 2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: `Euro ${n}` }))]} help={tx(lang, 'Casilla V.9 de la ficha técnica', 'Box V.9 of the technical card')} />
             {esPhev(en) ? <NumberField id="e-k" label={tx(lang, 'Autonomía eléctrica', 'Electric range')} value={aut} onChange={setAut} unit="km" max={400} lang={lang} /> : <span />}
           </div>
@@ -71,20 +73,28 @@ export default function EtiquetaTool({ lang = 'es', methodHref, preset = {}, ciu
         </form>
         <div aria-live="polite" data-resultat className={caja}>
           <Cabecera label={tx(lang, 'Tu etiqueta ambiental', 'Your environmental label')} valor={nombre} icono={<Pegatina e={et.etiqueta} size="lg" />} bajo={et.dudoso ? tx(lang, 'Fecha de transición: comprueba la norma Euro', 'Changeover date: check the Euro standard') : tx(lang, `Criterio: ${et.base === 'euro' ? 'norma Euro' : et.base === 'fecha' ? 'fecha de matriculación' : 'tecnología del motor'}`, `Based on ${et.base === 'euro' ? 'the Euro standard' : et.base === 'fecha' ? 'the registration date' : 'the engine technology'}`)} />
-          <table className="mt-4 w-full text-sm">
-            <caption className="mb-1 text-left text-xs font-semibold uppercase tracking-wide text-navy-600">{tx(lang, 'Con matrícula de fuera, hoy', 'With an out-of-town plate, today')}</caption>
-            <tbody>
-              {filas.map(({ c, peor, prox }) => (
-                <tr key={c.slug} className="border-t border-navy-200">
-                  <th scope="row" className="py-1.5 pr-2 text-left font-normal">{ciudadHrefs[c.slug] ? <a className="underline" href={ciudadHrefs[c.slug]}>{c.nombre}</a> : c.nombre}</th>
-                  <td className="py-1.5 text-right"><span className={`inline-block rounded border px-1.5 py-0.5 text-xs font-medium acc-${peor.acceso}`}>{accesoTitulo(peor.acceso, lang)}</span>{prox && <span className="block text-[0.7rem] text-navy-600">{tx(lang, `cambia el ${f.date(prox.fecha)}`, `changes on ${f.date(prox.fecha)}`)}</span>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
           <Pasos lang={lang} steps={steps} />
           <Acciones lang={lang} text={() => tx(lang, `${CATEGORIA.es[cat]} ${ENERGIA.es[en].toLowerCase()} de ${mesAnio(matric, 'es')}: ${nombre}`, `${CATEGORIA.en[cat]}, ${ENERGIA.en[en].toLowerCase()}, ${mesAnio(matric, 'en')}: ${nombre}`)} />
           <Aviso lang={lang} methodHref={methodHref} />
+        </div>
+      </div>
+      {/* Liste des villes sous les deux colonnes, sur 3 colonnes à l'ordinateur (2026-11-30) : dans la colonne du résultat,
+          elle laissait 1 500 px de vide sous le formulaire. */}
+      <div className="border-t border-navy-200 px-4 pb-4 pt-4 sm:px-6 sm:pb-6">
+        <p id="e-ciudades" className="mb-1 text-xs font-semibold uppercase tracking-wide text-navy-600">{tx(lang, 'Con matrícula de fuera, hoy', 'With an out-of-town plate, today')}</p>
+        <div className="grid gap-x-8 lg:grid-cols-3">
+          {columnas.map((col, i) => (
+            <table key={i} aria-labelledby="e-ciudades" className="w-full text-sm">
+              <tbody>
+                  {col.map(({ c, peor, prox }) => (
+                    <tr key={c.slug} className="border-t border-navy-200">
+                      <th scope="row" className="py-1.5 pr-2 text-left font-normal">{ciudadHrefs[c.slug] ? <a className="underline" href={ciudadHrefs[c.slug]}>{c.nombre}</a> : c.nombre}</th>
+                      <td className="py-1.5 text-right"><span className={`inline-block rounded border px-1.5 py-0.5 text-xs font-medium acc-${peor.acceso}`}>{accesoTitulo(peor.acceso, lang)}</span>{prox && <span className="block text-[0.7rem] text-navy-600">{tx(lang, `cambia el ${f.date(prox.fecha)}`, `changes on ${f.date(prox.fecha)}`)}</span>}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          ))}
         </div>
       </div>
     </div>

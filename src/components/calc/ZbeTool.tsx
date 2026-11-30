@@ -87,7 +87,7 @@ export default function ZbeTool({ lang = 'es', methodHref, preset = {}, ciudadHr
       <div className="esb h-1.5" aria-hidden="true" />
       <div className={rejilla}>
         <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             {preset.ciudad
               ? <SelectField id="z-v" label={tx(lang, 'Vehículo', 'Vehicle')} value={cat} onChange={(x) => setCat(x as Categoria)} options={CATS.map((k) => ({ value: k, label: CATEGORIA[lang][k] }))} />
               : <SelectField id="z-c" label={tx(lang, 'Ciudad', 'City')} value={c} onChange={setC} options={ciudadOpt} />}
@@ -146,10 +146,14 @@ export default function ZbeTool({ lang = 'es', methodHref, preset = {}, ciudadHr
             {etiquetaHrefs[et.etiqueta] && <><a className="underline" href={etiquetaHrefs[et.etiqueta]}>{nombre}</a>{' · '}</>}
             {muni && ivtmHrefs[muni.slug] && <a className="underline" href={ivtmHrefs[muni.slug]}>{tx(lang, `IVTM ${muni.nombre}`, `${muni.nombre} road tax`)}</a>}
           </p>
-          <Pasos lang={lang} steps={steps} />
-          <Acciones lang={lang} text={() => tx(lang, `${nombre} · ZBE de ${city.nombre} (${f.date(fecha)}): ${titular.toLowerCase()}`, `${nombre} · ${city.nombre} ZBE (${f.date(fecha)}): ${titular.toLowerCase()}`)} />
-          <Aviso lang={lang} methodHref={methodHref} />
         </div>
+      </div>
+      {/* Détail, partage et avertissement sous les deux colonnes (2026-11-30) : dans la colonne du résultat, ils
+          laissaient 300 à 400 px de vide sous le formulaire à l'ordinateur. */}
+      <div className="px-4 pb-4 sm:px-6 sm:pb-6 lg:-mt-2">
+        <Pasos lang={lang} steps={steps} />
+        <Acciones lang={lang} text={() => tx(lang, `${nombre} · ZBE de ${city.nombre} (${f.date(fecha)}): ${titular.toLowerCase()}`, `${nombre} · ${city.nombre} ZBE (${f.date(fecha)}): ${titular.toLowerCase()}`)} />
+        <Aviso lang={lang} methodHref={methodHref} />
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ const D = P.distintivos;
 const fuentesCiudad = CIUDADES.reduce((s, c) => s + c.fuentes.length, 0);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: es ? 'Inicio' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {es ? (
   <div class="prose prose-slate max-w-none">
     <p>Todos los valores están en ficheros de datos leídos en las fuentes el <time datetime={P.retrieved_at}>{dt(P.retrieved_at)}</time>: los criterios de la DGT, el texto consolidado del BOE, {CIUDADES.length} ordenanzas de zonas de bajas emisiones con {fuentesCiudad} páginas oficiales y {MUNICIPIOS.length} ordenanzas fiscales del IVTM de 2026. Simuladores y textos leen solo de ahí: si cambia un dato, cambia en todas las páginas a la vez.</p>
