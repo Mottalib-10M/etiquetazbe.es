@@ -12,7 +12,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-15';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"es": "Editor de simuladores y guías prácticas · Movilidad urbana, zonas de bajas emisiones y fiscalidad del vehículo", "en": "Publisher of calculators and practical guides · Urban mobility, Spanish low-emission zones and vehicle tax"};
 export const AUTHOR_DESC: Record<string, string> = {"es": "Radif Partners publica simuladores gratuitos sobre el coche en España. Cada regla de una zona de bajas emisiones y cada cuota del impuesto de circulación de esta web se ha leído en la ordenanza municipal o en el BOE, con el enlace y la fecha de comprobación junto al dato.", "en": "Radif Partners publishes free tools about driving in Spain. Every low-emission-zone rule and every road-tax figure on this site was read in the municipal byelaw or the Spanish official gazette, with the link and the check date shown next to it."};

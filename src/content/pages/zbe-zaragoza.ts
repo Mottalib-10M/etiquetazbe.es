@@ -22,7 +22,9 @@ export default definePage({
 <h2>El registro, la pieza clave</h2>
 <p>Casi todas las excepciones pasan por inscribirse: personas con movilidad reducida, plazas de garaje, locales, residentes, servicios esenciales, transporte de enfermos, hoteles y aparcamientos públicos con control de acceso conectado. Para quien no encaja en ninguna, los 8 accesos mensuales cubren una visita médica o una mudanza sin tener que cambiar de coche.</p>
 <h2>La pegatina sí cuenta aquí</h2>
-<p>Zaragoza es una de las pocas ciudades donde llevar el distintivo es obligatorio. Se compra por unos 5 euros en Correos, talleres o gestorías; si no sabes cuál te corresponde, ${h.a('pegatina-dgt', 'la guía de la pegatina')} explica cómo pedirla y dónde colocarla.</p>`,
+<p>Zaragoza es una de las pocas ciudades donde llevar el distintivo es obligatorio. Se compra por unos 5 euros en Correos, talleres o gestorías; si no sabes cuál te corresponde, ${h.a('pegatina-dgt', 'la guía de la pegatina')} explica cómo pedirla y dónde colocarla.</p>
+<h2>Modificación de la ordenanza en tramitación</h2>
+<p>El Gobierno de Zaragoza aprobó el 9 de noviembre de 2026 un ${h.ext('https://www.zaragoza.es/sede/servicio/normativa/13277', 'proyecto de modificación de la ordenanza ZBE')} (expediente 0060716/2026), en información pública del 19 de noviembre al 18 de diciembre de 2026. Añade un régimen por episodios de contaminación por dióxido de nitrógeno: cuando al menos cinco estaciones municipales superan su valor de referencia durante dos horas seguidas, se aplicarían restricciones adicionales en una lista de calles de especial protección, todos los días y a cualquier hora, hasta las 23:59 del día siguiente. Su entrada en vigor está prevista el 1 de abril de 2027, si el Pleno la aprueba. Las reglas de esta página son las de la ordenanza vigente.</p>`,
   },
   en: {
     slug: 'zbe-zaragoza', nav: 'Zaragoza ZBE', card: 'Historic centre, weekdays 8 am to 8 pm',
@@ -42,6 +44,8 @@ export default definePage({
 <h2>The register is the key</h2>
 <p>Nearly every exception goes through registering: reduced mobility, garage spaces, business premises, residents, essential services, patient transport, hotels and public car parks with connected entry control. For anyone who fits none of these, the 8 monthly accesses cover a hospital visit or a house move without changing car.</p>
 <h2>The sticker does count here</h2>
-<p>Zaragoza is one of the few cities where displaying the label is compulsory. It costs about 5 euros at post offices, garages or agencies; if you are unsure which one you are entitled to, ${h.a('pegatina-dgt', 'the sticker guide')} explains how to get it and where to put it.</p>`,
+<p>Zaragoza is one of the few cities where displaying the label is compulsory. It costs about 5 euros at post offices, garages or agencies; if you are unsure which one you are entitled to, ${h.a('pegatina-dgt', 'the sticker guide')} explains how to get it and where to put it.</p>
+<h2>Byelaw amendment under way</h2>
+<p>On 9 November 2026 the Zaragoza city government approved a ${h.ext('https://www.zaragoza.es/sede/servicio/normativa/13277', 'draft amendment to the low-emission-zone byelaw')} (file 0060716/2026), open to public comment from 19 November to 18 December 2026. It adds a nitrogen-dioxide pollution-episode regime: when at least five council monitoring stations exceed their reference value for two hours in a row, extra restrictions would apply on a list of specially protected streets, every day and at any hour, until 23:59 the next day. It is due to take effect on 1 April 2027 if the full council approves it. The rules on this page are those of the byelaw in force.</p>`,
   },
 });
